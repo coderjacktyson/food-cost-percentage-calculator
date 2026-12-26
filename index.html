@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Food Cost Percentage Calculator</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;padding:10px;font-size:1rem;box-sizing:border-box}button{margin-top:18px;padding:11px 22px;font-size:1rem;cursor:pointer}#result{margin-top:20px;padding:16px;background:#eef6ff;border-radius:8px;font-size:1.1rem}</style></head>
+<body><h1>Food Cost Percentage Calculator</h1><p>Enter the ingredient cost for one serving and its menu price. Food cost percentage = ingredient cost ÷ menu price × 100.</p>
+<label for="a">Ingredient cost per serving</label><input id="a" type="number" step="any" value="3.60">
+<label for="b">Menu price</label><input id="b" type="number" step="any" value="12">
+<button id="calc" type="button">Calculate food cost percentage</button><div id="result" aria-live="polite"></div>
+<script>
+function fmt(n){return Number(n.toFixed(2)).toString();}
+document.getElementById('calc').addEventListener('click',function(){
+var a=parseFloat(document.getElementById('a').value),b=parseFloat(document.getElementById('b').value),r=document.getElementById('result');
+if(isNaN(a)||isNaN(b)||a<0||b<=0){r.textContent='Please enter a non-negative ingredient cost and a menu price above zero.';return;}
+r.textContent='Food cost percentage: '+fmt(a/b*100)+'% | Remaining after ingredients: '+fmt(b-a);});
+</script></body></html>
